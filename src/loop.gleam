@@ -1,3 +1,5 @@
+import gleam/bool
+import gleam/int
 import gleam/result
 
 /// 递归的状态
@@ -9,7 +11,6 @@ pub type Next(st, res) {
 }
 
 pub fn run(state: st, f: fn(st) -> Next(st, res)) -> res {
-  // 执行函数递归
   case f(state) {
     // 继续递归
     Continue(state) -> run(state, f)
@@ -18,13 +19,20 @@ pub fn run(state: st, f: fn(st) -> Next(st, res)) -> res {
   }
 }
 
+pub fn run_n(state: res, n: Int, f: fn(res) -> res) -> res {
+  // 'n'小于等于'0'则返回初始'state'
+  use <- bool.guard(n <= 0, state)
+  // 递归'n'次获取结果
+  use state, _ <- int.range(0, n, state)
+  f(state)
+}
+
 pub fn try_run(
   state: st,
   f: fn(st) -> Result(Next(st, res), err),
 ) -> Result(res, err) {
   // 'Ok'继续'Error'返回
   use next <- result.try(f(state))
-  // 执行函数递归
   case next {
     // 继续递归
     Continue(state) -> try_run(state, f)

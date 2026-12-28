@@ -32,6 +32,14 @@ pub fn run_test() {
   assert loop.run(-19, f) == 10.0
 }
 
+pub fn run_n_test() {
+  let f = fn(i: Int) -> Int { i + 1 }
+
+  assert loop.run_n(0, 10, f) == 10
+
+  assert loop.run_n(0, -1, f) == 0
+}
+
 /// try_run
 pub fn try_run_test() {
   let max = 10
