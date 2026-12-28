@@ -6,7 +6,7 @@ pub type Next(v) {
   Break(result: v)
 }
 
-pub fn run(state: v, f: fn(v) -> Next(v)) -> v {
+pub fn run(state: st, f: fn(st) -> Next(st)) -> st {
   // 执行函数递归
   case f(state) {
     // 继续递归
