@@ -1,12 +1,12 @@
 /// 递归的状态
-pub type Next(v) {
+pub type Next(st, res) {
   /// 继续
-  Continue(state: v)
+  Continue(state: st)
   /// 退出
-  Break(result: v)
+  Break(result: res)
 }
 
-pub fn run(state: st, f: fn(st) -> Next(st)) -> st {
+pub fn run(state: st, f: fn(st) -> Next(st, res)) -> res {
   // 执行函数递归
   case f(state) {
     // 继续递归
