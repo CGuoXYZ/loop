@@ -1,3 +1,5 @@
+import gleam/result
+
 /// 递归的状态
 pub type Next(st, res) {
   /// 继续
@@ -17,14 +19,16 @@ pub fn run(state: st, f: fn(st) -> Next(st, res)) -> res {
 }
 
 pub fn try_run(
-  state: Result(st, err),
-  f: fn(Result(st, err)) -> Result(st, err),
-) -> Result(Nil, err) {
+  state: st,
+  f: fn(st) -> Result(Next(st, res), err),
+) -> Result(res, err) {
+  // 'Ok'继续'Error'返回
+  use next <- result.try(f(state))
   // 执行函数递归
-  case f(state) {
+  case next {
     // 继续递归
-    Ok(state) -> try_run(Ok(state), f)
+    Continue(state) -> try_run(state, f)
     // 退出递归并返回结果
-    Error(err) -> Error(err)
+    Break(result) -> Ok(result)
   }
 }
