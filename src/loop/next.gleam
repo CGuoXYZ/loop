@@ -6,17 +6,19 @@ pub type Next(res, st) {
   Continue(st)
 }
 
-/// `Break`的快捷函数
+/// `Break`快捷函数
 pub fn break(res: res) -> Next(res, st) {
   Break(res)
 }
 
-/// `Continue`的快捷函数
+/// `Continue`快捷函数
 pub fn continue(st: st) -> Next(res, st) {
   Continue(st)
 }
 
-/// `Next`转`Result`
+/// `Break` -> `Ok`
+/// 
+/// `Continue` -> `Error`
 pub fn to_result(next: Next(res, st)) -> Result(res, st) {
   case next {
     Break(ok) -> Ok(ok)
@@ -24,7 +26,9 @@ pub fn to_result(next: Next(res, st)) -> Result(res, st) {
   }
 }
 
-/// `Result`转`Next`
+/// `Ok` -> `Break`
+/// 
+/// `Error` -> `Continue`
 pub fn from_result(result: Result(ok, err)) -> Next(ok, err) {
   case result {
     Ok(res) -> Break(res)
