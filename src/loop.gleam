@@ -18,19 +18,21 @@ pub fn run(state: st, f: fn(st) -> Next(res, st)) -> res {
   }
 }
 
-/// 指定递归次数上限，次数小于等于`0`直接返回`Error`，不执行函数
+/// 指定递归上限，上限小于等于`0`直接返回，不执行
 /// 
-/// 上限前`Break`返回`Ok`，到达上限返回`Error`
+/// `Ok`->包含正常返回的结果
+/// 
+/// `Error`->包含递归上限的状态
 pub fn bounded(
   state: st,
   n: Int,
   f: fn(st) -> Next(res, st),
 ) -> Result(res, st) {
-  // 次数小于等于`0`直接返回`Error`
+  // 上限小于等于`0`直接返回
   use <- bool.guard(n <= 0, Error(state))
   // 记录当前次数和状态
   use frame <- attempt(Frame(step: 0, state: state))
-  // 当前次数大于等于`n`返回`Error`
+  // 当前次数大于等于`n`返回
   use <- bool.guard(frame.step >= n, Error(frame.state))
   case f(frame.state) {
     // 返回
@@ -41,9 +43,7 @@ pub fn bounded(
   |> Ok()
 }
 
-/// 指定递归次数，次数小于等于`0`直接返回，不执行函数
-/// 
-/// 执行指定次数返回
+/// 指定递归次数，次数小于等于`0`直接返回，不执行
 pub fn iterate(state: st, n: Int, f: fn(st) -> st) -> st {
   // 次数小于等于`0`直接返回
   use <- bool.guard(n <= 0, state)
@@ -52,19 +52,21 @@ pub fn iterate(state: st, n: Int, f: fn(st) -> st) -> st {
   f(state)
 }
 
-/// 无限递归
+/// 无限递归，不返回结果
 pub fn forever(state: st, f: fn(st) -> st) -> Nil {
   f(state) |> forever(f)
 }
 
-/// 可以失败的递归
+/// 与`run`函数相同，但可用`Error`提前返回
 /// 
-/// 递归执行，直到`Break`返回结果或`Error`返回错误
+/// `Ok`->包含正常返回的结果
+/// 
+/// `Error`->包含错误返回的错误
 pub fn attempt(
   state: st,
   f: fn(st) -> Result(Next(res, st), err),
 ) -> Result(res, err) {
-  // `Ok`继续`Error`返回
+  // `Error`返回
   use next <- result.try(f(state))
   case next {
     // 返回
