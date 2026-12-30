@@ -11,7 +11,7 @@ pub fn main() {
 }
 
 fn len(l: List(v)) -> Int {
-  use p <- run(#(l, 0))
+  use p <- loop.run(#(l, 0))
   let #(l, acc) = p
   case l {
     [] -> next.break(acc)
