@@ -1,15 +1,13 @@
 name = "loop"
 version = "1.0.0"
-
 description = "递归运行匿名函数"
 
 licences = ["Apache-2.0"]
 
-repository = { 
-    type = "github", 
-    user = "CGuoXYZ", 
-    repo = "loop",
-}
+[repository]
+type = "github"
+user = "CGuoXYZ"
+repo = "loop"
 
 [dependencies]
 gleam_stdlib = ">= 1.0.0 and < 2.0.0"
