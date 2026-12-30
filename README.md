@@ -4,7 +4,7 @@
 # Example
 ```gleam
 import loop
-import loop/next.{type Next}
+import loop/next
 
 pub fn main() {
   assert len([1, 2, 3, 4, 5]) == 5
