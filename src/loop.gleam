@@ -5,7 +5,7 @@ import gleam/result
 import loop/next.{type Next, Break, Continue}
 
 type Frame(st) {
-  Frame(count: Int, state: st)
+  Frame(step: Int, state: st)
 }
 
 /// 递归执行，直到`Break`返回结果
@@ -29,14 +29,14 @@ pub fn bounded(
   // 次数小于等于`0`直接返回`Error`
   use <- bool.guard(n <= 0, Error(state))
   // 记录当前次数和状态
-  use frame <- attempt(Frame(count: 0, state: state))
+  use frame <- attempt(Frame(step: 0, state: state))
   // 当前次数大于等于`n`返回`Error`
-  use <- bool.guard(frame.count >= n, Error(frame.state))
+  use <- bool.guard(frame.step >= n, Error(frame.state))
   case f(frame.state) {
     // 返回
     Break(res) -> Break(res)
     // 继续
-    Continue(st) -> Continue(Frame(count: frame.count + 1, state: st))
+    Continue(st) -> Continue(Frame(step: frame.step + 1, state: st))
   }
   |> Ok()
 }
