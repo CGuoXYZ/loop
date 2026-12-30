@@ -1,15 +1,21 @@
 # loop
+递归运行匿名函数，填补`Gleam`的一个痛点
 
-[![Package Version](https://img.shields.io/hexpm/v/loop)](https://hex.pm/packages/loop)
-[![Hex Docs](https://img.shields.io/badge/hex-docs-ffaff3)](https://loop.hexdocs.pm/)
-
-```sh
-gleam add loop
-```
+# Example
 ```gleam
 import loop
+import loop/next.{type Next}
 
 pub fn main() {
-  // TODO: An example of the project in use
+  assert len([1, 2, 3, 4, 5]) == 5
+}
+
+fn len(l: List(v)) -> Int {
+  use p <- run(#(l, 0))
+  let #(l, acc) = p
+  case l {
+    [] -> next.break(acc)
+    [_, ..l] -> next.continue(#(l, acc + 1))
+  }
 }
 ```
