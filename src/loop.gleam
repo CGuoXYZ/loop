@@ -20,9 +20,9 @@ pub fn run(state: st, f: fn(st) -> Next(res, st)) -> res {
   }
 }
 
-/// 指定递归的次数上限
+/// 指定递归的次数上限，执行到指定次数直接返回
 /// 
-/// 次数小于等于`0`则直接返回，不执行函数
+/// 次数小于等于`0`直接返回，不执行函数
 /// 
 /// 继续递归`Continue`
 /// 
@@ -36,7 +36,7 @@ pub fn bounded(
   use <- bool.guard(n <= 0, Error(state))
   // 记录当前次数和状态
   use frame <- attempt(Frame(count: 0, state: state))
-  // 当前次数大于等于`n`返回
+  // 当前次数大于等于`n`返回`Error`
   use <- bool.guard(frame.count >= n, Error(frame.state))
   case f(frame.state) {
     // 返回
@@ -47,9 +47,9 @@ pub fn bounded(
   |> Ok()
 }
 
-/// 指定递归的次数
+/// 指定递归的次数，执行到指定次数返回
 /// 
-/// 次数小于等于`0`则直接返回，不执行函数
+/// 次数小于等于`0`直接返回，不执行函数
 pub fn iterate(state: st, n: Int, f: fn(st) -> st) -> st {
   // 次数小于等于`0`直接返回
   use <- bool.guard(n <= 0, state)
