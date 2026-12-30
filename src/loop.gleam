@@ -8,6 +8,9 @@ type Frame(st) {
   Frame(count: Int, state: st)
 }
 
+/// 继续递归`Continue`
+/// 
+/// 结束递归返回结果`Break`
 pub fn run(state: st, f: fn(st) -> Next(res, st)) -> res {
   case f(state) {
     // 返回
@@ -17,6 +20,13 @@ pub fn run(state: st, f: fn(st) -> Next(res, st)) -> res {
   }
 }
 
+/// 指定递归的次数上限
+/// 
+/// 次数小于等于`0`则直接返回，不执行函数
+/// 
+/// 继续递归`Continue`
+/// 
+/// 结束递归返回结果`Break`
 pub fn bounded(
   state: st,
   n: Int,
@@ -37,6 +47,9 @@ pub fn bounded(
   |> Ok()
 }
 
+/// 指定递归的次数
+/// 
+/// 次数小于等于`0`则直接返回，不执行函数
 pub fn iterate(state: st, n: Int, f: fn(st) -> st) -> st {
   // 次数小于等于`0`直接返回
   use <- bool.guard(n <= 0, state)
@@ -45,11 +58,16 @@ pub fn iterate(state: st, n: Int, f: fn(st) -> st) -> st {
   f(state)
 }
 
+/// 无限递归
 pub fn forever(state: st, f: fn(st) -> st) -> Nil {
-  // 无限执行
   f(state) |> forever(f)
 }
 
+/// 继续递归`Continue`|`Ok`
+/// 
+/// 结束递归返回结果`Break`|`Error`
+/// 
+/// 可以失败的递归
 pub fn attempt(
   state: st,
   f: fn(st) -> Result(Next(res, st), err),
