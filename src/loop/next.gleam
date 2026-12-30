@@ -16,9 +16,9 @@ pub fn continue(st: st) -> Next(res, st) {
   Continue(st)
 }
 
-/// `Break` -> `Ok`
+/// `Break`->`Ok`
 /// 
-/// `Continue` -> `Error`
+/// `Continue`->`Error`
 pub fn to_result(next: Next(res, st)) -> Result(res, st) {
   case next {
     Break(ok) -> Ok(ok)
@@ -26,9 +26,9 @@ pub fn to_result(next: Next(res, st)) -> Result(res, st) {
   }
 }
 
-/// `Ok` -> `Break`
+/// `Ok`->`Break`
 /// 
-/// `Error` -> `Continue`
+/// `Error`->`Continue`
 pub fn from_result(result: Result(ok, err)) -> Next(ok, err) {
   case result {
     Ok(res) -> Break(res)
