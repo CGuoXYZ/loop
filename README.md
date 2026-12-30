@@ -1,7 +1,7 @@
 # loop
 递归运行匿名函数，填补一个痛点
 
-# Example
+## Example
 ```gleam
 import loop
 import loop/next
