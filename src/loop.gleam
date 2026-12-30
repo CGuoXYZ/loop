@@ -11,9 +11,7 @@ type Frame(st) {
 /// 递归执行，直到`Break`返回结果
 pub fn run(state: st, f: fn(st) -> Next(res, st)) -> res {
   case f(state) {
-    // 返回
     Break(res) -> res
-    // 继续
     Continue(st) -> run(st, f)
   }
 }
@@ -35,9 +33,7 @@ pub fn bounded(
   // 当前次数大于等于`n`返回
   use <- bool.guard(frame.step >= n, Error(frame.state))
   case f(frame.state) {
-    // 返回
     Break(res) -> Break(res)
-    // 继续
     Continue(st) -> Continue(Frame(step: frame.step + 1, state: st))
   }
   |> Ok()
@@ -57,7 +53,7 @@ pub fn forever(state: st, f: fn(st) -> st) -> Nil {
   f(state) |> forever(f)
 }
 
-/// 与`run`函数相同，但可用`Error`提前返回
+/// 与`run`函数相同，但可用`Error`返回错误
 /// 
 /// `Ok`->包含正常返回的结果
 /// 
@@ -69,9 +65,7 @@ pub fn attempt(
   // `Error`返回
   use next <- result.try(f(state))
   case next {
-    // 返回
     Break(res) -> Ok(res)
-    // 继续
     Continue(st) -> attempt(st, f)
   }
 }
