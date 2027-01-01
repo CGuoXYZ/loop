@@ -69,3 +69,15 @@ pub fn iterate(state: st, n: Int, f: fn(st) -> st) -> st {
 pub fn forever(state: st, f: fn(st) -> st) -> Nil {
   f(state) |> forever(f)
 }
+
+/// 直到`cond`为`False`返回
+pub fn while(state: st, cond: fn(st) -> Bool, f: fn(st) -> st) -> st {
+  use <- bool.guard(!cond(state), state)
+  f(state) |> while(cond, f)
+}
+
+/// 直到`cond`为`True`返回
+pub fn until(state: st, cond: fn(st) -> Bool, f: fn(st) -> st) -> st {
+  use <- bool.guard(cond(state), state)
+  f(state) |> until(cond, f)
+}
