@@ -56,7 +56,7 @@ pub fn iterate_test() {
   assert loop.iterate(state, 100, f) == 100
 }
 
-pub fn attempt_test() {
-  assert loop.attempt(state, rfa) == Ok(max)
-  assert loop.attempt(state, rfb) == Error(20.0)
+pub fn try_test() {
+  assert loop.try(state, rfa) == Ok(max)
+  assert loop.try(state, rfb) == Error(20.0)
 }
