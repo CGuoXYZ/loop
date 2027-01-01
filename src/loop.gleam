@@ -16,6 +16,23 @@ pub fn run(state: st, f: fn(st) -> Next(res, st)) -> res {
   }
 }
 
+/// 与`run`函数相同，但可用`Error`返回错误
+/// 
+/// `Ok`->包含正常返回的结果
+/// 
+/// `Error`->包含错误返回的错误
+pub fn try(
+  state: st,
+  f: fn(st) -> Result(Next(res, st), err),
+) -> Result(res, err) {
+  // `Error`返回
+  use next <- result.try(f(state))
+  case next {
+    Break(res) -> Ok(res)
+    Continue(st) -> try(st, f)
+  }
+}
+
 /// 指定递归上限，上限小于等于`0`直接返回，不执行
 /// 
 /// `Ok`->包含正常返回的结果
@@ -29,7 +46,7 @@ pub fn bounded(
   // 上限小于等于`0`直接返回
   use <- bool.guard(n <= 0, Error(state))
   // 记录当前次数和状态
-  use frame <- attempt(Frame(step: 0, state: state))
+  use frame <- try(Frame(step: 0, state: state))
   // 当前次数大于等于`n`返回
   use <- bool.guard(frame.step >= n, Error(frame.state))
   case f(frame.state) {
@@ -51,21 +68,4 @@ pub fn iterate(state: st, n: Int, f: fn(st) -> st) -> st {
 /// 无限递归，不返回结果
 pub fn forever(state: st, f: fn(st) -> st) -> Nil {
   f(state) |> forever(f)
-}
-
-/// 与`run`函数相同，但可用`Error`返回错误
-/// 
-/// `Ok`->包含正常返回的结果
-/// 
-/// `Error`->包含错误返回的错误
-pub fn attempt(
-  state: st,
-  f: fn(st) -> Result(Next(res, st), err),
-) -> Result(res, err) {
-  // `Error`返回
-  use next <- result.try(f(state))
-  case next {
-    Break(res) -> Ok(res)
-    Continue(st) -> attempt(st, f)
-  }
 }
