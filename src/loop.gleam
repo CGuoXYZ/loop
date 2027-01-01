@@ -8,7 +8,7 @@ type Frame(st) {
   Frame(step: Int, state: st)
 }
 
-/// 递归执行，直到`Break`返回结果
+/// 递归执行，直到`Break`返回
 pub fn run(state: st, f: fn(st) -> Next(res, st)) -> res {
   case f(state) {
     Break(res) -> res
@@ -16,7 +16,7 @@ pub fn run(state: st, f: fn(st) -> Next(res, st)) -> res {
   }
 }
 
-/// 与`run`函数相同，但可用`Error`返回错误
+/// 与`run`函数相同
 /// 
 /// `Ok`->包含正常返回的结果
 /// 
